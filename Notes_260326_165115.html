@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>猫猫的设计师作品集</title>
+    <style>
+        /* 🎨 猫猫的配色方案 */
+        :root {
+            --primary-yellow: #FFF9C4; /* 奶油浅黄 */
+            --bg-gray: #F5F5F5;        /* 浅灰背景 */
+            --text-black: #333333;     /* 深灰文字 */
+            --pure-white: #FFFFFF;     /* 纯白 */
+            --border-color: #E0E0E0;   /* 边框灰 */
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--pure-white);
+            color: var(--text-black);
+            line-height: 1.6;
+        }
+
+        /* 顶部导航 */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .logo { font-weight: 800; font-size: 1.2rem; }
+        .nav-links a { text-decoration: none; color: var(--text-black); margin-left: 30px; font-size: 0.9rem; }
+        .nav-links a:hover { color: orange; }
+
+        /* 首页 Hero Section */
+        .hero {
+            padding: 100px 8%;
+            text-align: center;
+            background-color: var(--pure-white);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+        }
+
+        .btn-main {
+            background-color: var(--text-black);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .btn-main:hover {
+            background-color: var(--primary-yellow);
+            color: var(--text-black);
+        }
+
+        /* 作品集网格 */
+        .works { padding: 60px 8%; background-color: var(--bg-gray); }
+        .section-header { 
+            display: flex; 
+            justify-content: space-between; 
+            margin-bottom: 40px; 
+            align-items: center;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--pure-white);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: 0.3s;
+            border: 1px solid var(--border-color);
+        }
+
+        .card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+
+        .card-img {
+            height: 240px;
+            background-color: var(--primary-yellow); /* 默认占位色 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: rgba(0,0,0,0.1);
+            font-size: 2rem;
+        }
+
+        .card-content { padding: 25px; }
+        .card-tag { color: #888; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 10px; display: block; }
+        .card-title { font-size: 1.25rem; margin: 0; font-weight: 700; }
+
+        /* 关于我 Section */
+        .about { padding: 100px 8%; display: flex; align-items: center; gap: 50px; }
+        .about-img { flex: 1; background: var(--primary-yellow); height: 400px; border-radius: 20px; }
+        .about-text { flex: 1; }
+        .highlight { background: var(--primary-yellow); padding: 2px 5px; }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">MAO MAO .</div>
+        <div class="nav-links">
+            <a href="#works">作品</a>
+            <a href="#about">关于我</a>
+            <a href="#">联系猫猫</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>猫猫设计师 & 独立开发者</h1>
+        <p>专注于打造<span class="highlight">有温度的数字产品</span>。拥有独特的审美与技术视野，助力品牌在AI时代脱颖而出。</p>
+        <a href="#works" class="btn-main">查看我的作品集 →</a>
+    </section>
+
+    <section class="works" id="works">
+        <div class="section-header">
+            <h2>精选作品</h2>
+            <a href="#" style="color: #666;">查看全部</a>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <div class="card-img">PROJECT 01</div>
+                <div class="card-content">
+                    <span class="card-tag">UI/UX Design</span>
+                    <p class="card-title">某款极简主义笔记应用</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img" style="background-color: #E0E0E0;">PROJECT 02</div>
+                <div class="card-content">
+                    <span class="card-tag">Brand Identity</span>
+                    <p class="card-title">咖啡品牌视觉全案</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img" style="background-color: #D1D1D1;">PROJECT 03</div>
+                <div class="card-content">
+                    <span class="card-tag">Web Development</span>
+                    <p class="card-title">响应式设计师官网</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about-img">
+            </div>
+        <div class="about-text">
+            <h2>关于猫猫</h2>
+            <p>你好！我是猫猫。我始终相信<span class="highlight">好的设计应该是直觉的</span>。我不只是在画像素，而是在构建人与信息之间的桥梁。</p>
+            <p>除了设计，我还是个喜欢探索新技术的开发者。如果你有有趣的创意，欢迎找猫猫一起玩！</p>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; border-top: 1px solid #eee; font-size: 0.8rem; color: #aaa;">
+        © 2026 猫猫设计师. Made with Love.
+    </footer>
+
+</body>
+</html>
